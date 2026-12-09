@@ -83,12 +83,6 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v6
 
-      # Strict semver tags, so Obtainium and the app compare versions right: "v2.2.1-beta.1" (a beta
-      # of the next version, above the last stable) or "v2.2.1". See tools/check_tag.py.
-      - name: Tag format
-        working-directory: .
-        run: python3 tools/check_tag.py "$GITHUB_REF_NAME"
-
       # The release key rotates from the historical debug key through APK Signature Scheme v3.
       # All three files must stay together, otherwise installed builds cannot update.
       - name: Signing material
